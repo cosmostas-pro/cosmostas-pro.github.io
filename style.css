@@ -38,7 +38,11 @@ em{font-style:normal;color:var(--acc);display:block}
 .lead{font-size:clamp(18px,1.5vw,22px);line-height:1.42;max-width:26em;margin:clamp(18px,3vh,30px) 0 clamp(24px,4vh,40px);color:#D6D4DA}
 .car{min-width:0;margin-right:calc(var(--pad)*-1);position:relative;isolation:isolate;--h:min(66svh,660px);--w:calc(var(--h)*9/16);--tb:32px;--air:34px;animation:turn 9s linear infinite}
 /* Подсветка: два световых пятна в цвет ролика ходят вокруг окна */
-.halo{position:absolute;z-index:-1;left:50%;top:calc(var(--air) - 10px);width:calc(var(--w) + 20px);height:calc(var(--h) + var(--tb) + 20px);margin-left:calc(var(--w)/-2 - 10px);border-radius:40px;filter:blur(46px);opacity:.85;
+.halo{--e:120px;--f:210px;position:absolute;z-index:-1;left:50%;top:calc(var(--air) - var(--e));width:calc(var(--w) + var(--e)*2);height:calc(var(--h) + var(--tb) + var(--e)*2);margin-left:calc(var(--w)/-2 - var(--e));opacity:.85;pointer-events:none;
+  /* без filter:blur - Safari обрезал размытие прямоугольником. Мягкий край даёт маска */
+  --mx:linear-gradient(90deg,#0000,#00000008 calc(var(--f)*.12),#0000001f calc(var(--f)*.25),#0000004d calc(var(--f)*.4),#0000008c calc(var(--f)*.55),#000000c7 calc(var(--f)*.7),#000000f0 calc(var(--f)*.86),#000 var(--f),#000 calc(100% - var(--f)),#000000f0 calc(100% - var(--f)*.86),#000000c7 calc(100% - var(--f)*.7),#0000008c calc(100% - var(--f)*.55),#0000004d calc(100% - var(--f)*.4),#0000001f calc(100% - var(--f)*.25),#00000008 calc(100% - var(--f)*.12),#0000);
+  --my:linear-gradient(#0000,#00000008 calc(var(--f)*.12),#0000001f calc(var(--f)*.25),#0000004d calc(var(--f)*.4),#0000008c calc(var(--f)*.55),#000000c7 calc(var(--f)*.7),#000000f0 calc(var(--f)*.86),#000 var(--f),#000 calc(100% - var(--f)),#000000f0 calc(100% - var(--f)*.86),#000000c7 calc(100% - var(--f)*.7),#0000008c calc(100% - var(--f)*.55),#0000004d calc(100% - var(--f)*.4),#0000001f calc(100% - var(--f)*.25),#00000008 calc(100% - var(--f)*.12),#0000);
+  -webkit-mask:var(--mx),var(--my);-webkit-mask-composite:source-in;mask:var(--mx),var(--my);mask-composite:intersect;
   background:conic-gradient(from var(--a),var(--g),var(--gd) 24%,var(--gd) 36%,var(--g) 50%,var(--gd) 74%,var(--gd) 86%,var(--g));transition:--g .6s,--gd .6s}
 .stage{position:relative;height:calc(var(--h) + var(--tb) + var(--air)*2);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;overflow:clip;
   -webkit-mask:linear-gradient(90deg,#0000,#000 10%,#000 90%,#0000);mask:linear-gradient(90deg,#0000,#000 10%,#000 90%,#0000)}
@@ -177,7 +181,7 @@ dialog::backdrop{background:#000}
   .bar{gap:10px}.logo{font-size:23px}.btn.sm{font-size:15px;padding:11px 14px}
 }
 @media(max-width:700px){
-  .car{--w:min(66vw,330px);--h:calc(var(--w)*16/9);--tb:28px;--air:26px}.halo{filter:blur(34px)}.tb{font-size:13px;padding-left:52px}.tb i{left:11px;width:9px;height:9px;box-shadow:14px 0 #FEBC2E,28px 0 #28C840}
+  .car{--w:min(66vw,330px);--h:calc(var(--w)*16/9);--tb:28px;--air:26px}.halo{--e:84px;--f:150px}.tb{font-size:13px;padding-left:52px}.tb i{left:11px;width:9px;height:9px;box-shadow:14px 0 #FEBC2E,28px 0 #28C840}
   .hero{padding-top:30px;gap:34px}
   .card{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:16px}
   .tx{gap:7px;padding-top:0}.tx span{font-size:15.5px;line-height:1.42}
