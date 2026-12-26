@@ -1,9 +1,10 @@
 const $=s=>document.querySelector(s), R=window.REELS, by=id=>R.findIndex(r=>r.id===id);
 const mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
+const did=r=>[].concat(r.did).map(x=>{x=x.replace(/(\d) /g,'$1\u00a0');const k=x.indexOf(": ");return `<span>${k>0&&k<15?`<b>${x.slice(0,k)}.</b> ${x[k+2].toUpperCase()+x.slice(k+3)}`:x}</span>`}).join("");
 
 $("#grid").innerHTML=R.map(r=>`<li><button class="card" data-open="${r.id}" style="--deep:${r.deep}">
 <span class="pic"><img src="p/${r.id}.jpg" alt="" loading="lazy" width="540" height="960"></span>
-<span class="tx"><b>${r.t}</b><span>${r.about}</span><span class="d">${r.did}</span><span class="go">смотреть ${mmss(r.dur)}</span></span></button></li>`).join("");
+<span class="tx"><b>${r.t}</b><span>${r.about}</span><span class="go">смотреть ${mmss(Math.round(r.dur))}</span></span><span class="d">${did(r)}</span></button></li>`).join("");
 
 
 // Плеер
@@ -14,7 +15,7 @@ function load(t=0){const r=R[cur];v.src=`v/${r.id}_${mode}.mp4`;v.poster=mode===
  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode))}
 function show(i,m){cur=(i+R.length)%R.length;mode=m||mode;const r=R[cur],d=r.dur;
  dlg.style.setProperty("--deep",r.deep);dlg.style.setProperty("--c",r.acc);dlg.style.setProperty("--ci",r.ink);
- $("#p-title").textContent=r.t;$("#p-did").textContent=r.did;
+ $("#p-title").textContent=r.t;$("#p-did").innerHTML=did(r);
  line.setAttribute("aria-valuemax",Math.round(d));load()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;dlg.showModal();history.pushState({player:1},"");wd&&wd.pause();document.documentElement.style.overflow="hidden";show(by(b.dataset.open),b.dataset.mode||"posle")});
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{if(b.dataset.m===mode)return;const t=v.currentTime;mode=b.dataset.m;load(t)});
