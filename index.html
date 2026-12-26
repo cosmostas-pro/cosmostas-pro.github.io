@@ -31,9 +31,9 @@
       <div class="halo" id="halo"></div>
       <div class="stage" id="stage"></div>
       <div class="car-nav">
-        <button id="c-prev" aria-label="Предыдущий ролик"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <p id="c-name" aria-live="polite"></p>
-        <button id="c-next" aria-label="Следующий ролик"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button id="c-prev" aria-label="Предыдущий ролик"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+        <p id="c-name" class="vh" aria-live="polite"></p>
+        <button id="c-next" aria-label="Следующий ролик"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
       </div>
     </div>
   </section>
@@ -116,6 +116,7 @@
 <footer><p><a href="https://t.me/cosmostas_pro">COSMOSTAS</a>, монтаж Reels/Shorts</p></footer>
 
 <dialog id="player" aria-labelledby="p-title">
+  <button class="cross" id="cross" aria-label="Закрыть ролик и вернуться на страницу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <div class="p-wrap">
     <div class="p-stage">
       <video id="vid" playsinline preload="auto"></video>

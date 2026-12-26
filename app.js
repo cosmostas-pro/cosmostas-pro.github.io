@@ -16,11 +16,13 @@ function show(i,m){cur=(i+R.length)%R.length;mode=m||mode;const r=R[cur],d=r.dur
  dlg.style.setProperty("--deep",r.deep);dlg.style.setProperty("--c",r.acc);dlg.style.setProperty("--ci",r.ink);
  $("#p-title").textContent=r.t;$("#p-did").textContent=r.did;
  line.setAttribute("aria-valuemax",Math.round(d));load()}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;dlg.showModal();wd&&wd.pause();document.documentElement.style.overflow="hidden";show(by(b.dataset.open),b.dataset.mode||"posle")});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;dlg.showModal();history.pushState({player:1},"");wd&&wd.pause();document.documentElement.style.overflow="hidden";show(by(b.dataset.open),b.dataset.mode||"posle")});
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{if(b.dataset.m===mode)return;const t=v.currentTime;mode=b.dataset.m;load(t)});
 $("#play").onclick=()=>v.paused?v.play():v.pause();
-$("#prev").onclick=()=>show(cur-1);$("#next").onclick=()=>show(cur+1);$("#close").onclick=()=>dlg.close();
-dlg.addEventListener("close",()=>{v.pause();v.removeAttribute("src");v.load();document.documentElement.style.overflow=""});
+$("#prev").onclick=()=>show(cur-1);$("#next").onclick=()=>show(cur+1);$("#close").onclick=$("#cross").onclick=()=>dlg.close();
+// Кнопка «назад» закрывает ролик, а не уводит с сайта
+addEventListener("popstate",()=>dlg.open&&dlg.close());
+dlg.addEventListener("close",()=>{if(history.state&&history.state.player)history.back();v.pause();v.removeAttribute("src");v.load();document.documentElement.style.overflow=""});
 ["play","pause"].forEach(n=>v.addEventListener(n,()=>dlg.classList.toggle("paused",v.paused)));
 v.addEventListener("ended",()=>{v.currentTime=0;v.play()});
 const seek=x=>{const b=line.getBoundingClientRect();v.currentTime=Math.max(0,Math.min(.998,(x-b.left)/b.width))*(v.duration||R[cur].dur)};
@@ -53,7 +55,7 @@ function playAct(){if(!wd)return;if(!vis||dlg.open)return wd.pause();const w=wd;
 function go(i){act=(i+N)%N;S.forEach(s=>s.classList.remove("loud"));if(wd){wd.pause();wd.removeAttribute("src");wd.load();wd.remove()}
  const w=wd=document.createElement("video");w.muted=!loud;w.loop=true;w.playsInline=true;w.preload=calm?"none":"auto";w.style.opacity=0;
  w.addEventListener("playing",()=>w.style.opacity=1,{once:true});w.src=`v/${R[act].id}_vmeste.mp4`;S[act].querySelector("img").after(w);
- S[act].classList.toggle("loud",loud);place();$("#c-name").textContent=`${act+1} из ${N}`;$("#halo").style.setProperty("--g",R[act].acc);$("#halo").style.setProperty("--gd",R[act].deep);if(!calm)playAct()}
+ S[act].classList.toggle("loud",loud);place();$("#c-name").textContent=R[act].t;$("#halo").style.setProperty("--g",R[act].acc);$("#halo").style.setProperty("--gd",R[act].deep);if(!calm)playAct()}
 const sound=()=>{loud=!loud;if(loud&&wd.currentTime>3)wd.currentTime=0;wd.muted=!loud;S[act].classList.toggle("loud",loud);playAct()};
 $("#c-prev").onclick=()=>go(act-1);$("#c-next").onclick=()=>go(act+1);
 let sx=0,dx=0,down=false;
