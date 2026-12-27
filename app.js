@@ -8,16 +8,18 @@ $("#grid").innerHTML=R.map(r=>`<li><button class="card" data-open="${r.id}" styl
 
 
 // Плеер
-const dlg=$("#player"),v=$("#vid"),line=$("#line");let cur=0,mode="posle";
-function load(t=0){const r=R[cur];v.src=`v/${r.id}_${mode}.mp4`;v.poster=mode==="posle"&&!t?`p/${r.id}.jpg`:"";
+const dlg=$("#player"),v=$("#vid"),line=$("#line");let cur=0,mode="posle",L=R;
+const E=[["tort","торт после съёмки",40.4],["nazvanie","название компании",37.9],["mechta","нет мечты",36.3]].map(([id,t,dur])=>({...R[by(id)],t,dur,file:`s/${id}.mp4`,did:["Нарезка: паузы и оговорки вырезаны","Субтитры: один стиль на весь пакет","Зумы: крупность меняется на важных фразах","Звук: голос почищен и выровнен"]}));
+$("#easy").innerHTML=E.map((r,i)=>`<button data-easy="${i}" aria-label="Смотреть простой монтаж: ${r.t}"><img src="s/${r.id}.jpg" alt="" loading="lazy"></button>`).join("");
+function load(t=0){const r=L[cur];v.src=r.file||`v/${r.id}_${mode}.mp4`;v.poster=r.file?`s/${r.id}.jpg`:mode==="posle"&&!t?`p/${r.id}.jpg`:"";
  if(t)v.addEventListener("loadedmetadata",()=>{v.currentTime=Math.min(t,v.duration-.1)},{once:true});
  v.play().catch(()=>{});
  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode))}
-function show(i,m){cur=(i+R.length)%R.length;mode=m||mode;const r=R[cur],d=r.dur;
+function show(i,m){cur=(i+L.length)%L.length;mode=m||mode;const r=L[cur],d=r.dur;dlg.classList.toggle("one",L===E);
  dlg.style.setProperty("--deep",r.deep);dlg.style.setProperty("--c",r.acc);dlg.style.setProperty("--ci",r.ink);
  $("#p-title").textContent=r.t;$("#p-did").innerHTML=did(r);
  line.setAttribute("aria-valuemax",Math.round(d));load()}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;dlg.showModal();history.pushState({player:1},"");wd&&wd.pause();document.documentElement.style.overflow="hidden";show(by(b.dataset.open),b.dataset.mode||"posle")});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open],[data-easy]");if(!b)return;L=b.dataset.easy?E:R;dlg.showModal();history.pushState({player:1},"");wd&&wd.pause();document.documentElement.style.overflow="hidden";show(L===E?+b.dataset.easy:by(b.dataset.open),b.dataset.mode||"posle")});
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{if(b.dataset.m===mode)return;const t=v.currentTime;mode=b.dataset.m;load(t)});
 $("#play").onclick=()=>v.paused?v.play():v.pause();
 $("#prev").onclick=()=>show(cur-1);$("#next").onclick=()=>show(cur+1);$("#close").onclick=$("#cross").onclick=()=>dlg.close();
@@ -26,12 +28,12 @@ addEventListener("popstate",()=>dlg.open&&dlg.close());
 dlg.addEventListener("close",()=>{if(history.state&&history.state.player)history.back();v.pause();v.removeAttribute("src");v.load();document.documentElement.style.overflow=""});
 ["play","pause"].forEach(n=>v.addEventListener(n,()=>dlg.classList.toggle("paused",v.paused)));
 v.addEventListener("ended",()=>{v.currentTime=0;v.play()});
-const seek=x=>{const b=line.getBoundingClientRect();v.currentTime=Math.max(0,Math.min(.998,(x-b.left)/b.width))*(v.duration||R[cur].dur)};
+const seek=x=>{const b=line.getBoundingClientRect();v.currentTime=Math.max(0,Math.min(.998,(x-b.left)/b.width))*(v.duration||L[cur].dur)};
 line.onpointerdown=e=>{line.setPointerCapture(e.pointerId);seek(e.clientX);line.onpointermove=m=>seek(m.clientX)};
 line.onpointerup=line.onpointercancel=()=>line.onpointermove=null;
 dlg.addEventListener("keydown",e=>{const k={ArrowLeft:-2,ArrowRight:2}[e.key];if(k){v.currentTime+=k;e.preventDefault()}
  if(e.key===" "&&e.target.tagName!=="BUTTON"){v.paused?v.play():v.pause();e.preventDefault()}});
-(function tick(){if(dlg.open){const d=v.duration||R[cur].dur,t=v.currentTime,h=line.querySelector("i");
+(function tick(){if(dlg.open){const d=v.duration||L[cur].dur,t=v.currentTime,h=line.querySelector("i");
  if(h)h.style.width=t/d*100+"%";$("#time").textContent=`${mmss(t)} / ${mmss(d)}`;line.setAttribute("aria-valuenow",Math.round(t))}requestAnimationFrame(tick)})();
 
 // Меню: раскрытие на телефоне и подсветка текущего раздела
