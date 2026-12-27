@@ -126,7 +126,7 @@ em{font-style:normal;color:var(--acc);display:block}
 .about{display:grid;gap:18px;max-width:36em;font-size:clamp(18px,1.5vw,22px);line-height:1.5}
 .about p+p{color:#D6D4DA}
 .me{display:grid;gap:32px}
-.me-ph{display:block;width:100%;height:auto;max-width:440px;border-radius:22px}
+.me-ph{display:block;width:100%;height:auto;max-width:440px;border-radius:22px;box-shadow:0 0 0 1px rgba(226,234,250,.13),0 0 44px rgba(214,226,250,.13)}
 @media(max-width:899px){.me-ph{order:-1}}
 @media(min-width:900px){.me{grid-template-columns:minmax(0,1fr) minmax(320px,440px);gap:clamp(40px,6vw,110px);align-items:center}.me-ph{justify-self:end}}
 
