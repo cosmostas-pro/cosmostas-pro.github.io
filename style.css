@@ -102,7 +102,9 @@ em{font-style:normal;color:var(--acc);display:block}
 .sum b{font:700 clamp(56px,5.6vw,88px)/1 Fira,Inter,sans-serif;letter-spacing:-.02em}
 .hot .sum b{color:var(--acc)}
 .sum s{font:700 clamp(28px,2.6vw,40px)/1 Fira,Inter,sans-serif;color:var(--mut);text-decoration-thickness:3px}
-.sum span,.price li>p:last-child{color:#D6D4DA}
+.sum span,.price li>p:not(.sum){color:#D6D4DA}
+.nw{white-space:nowrap}
+.price .more{margin-top:16px;padding-top:14px;border-top:1.5px solid rgba(255,255,255,.14)}.price .more b{color:#fff}
 .ask{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;margin-top:30px}.ask p{color:#D6D4DA;max-width:24em}
 .incl{color:var(--mut);max-width:42em;margin-top:26px;font-size:18px}
 
